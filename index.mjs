@@ -8,7 +8,7 @@ import { registerTypescriptCompat } from './typescript-compat.mjs'
 
 registerTypescriptCompat()
 
-const { config, baseConfig, cssConfig, rules, cssRules } = await import('./config.mjs')
+const { config, baseConfig, cssConfig, htmlConfig, rules, cssRules, htmlRules } = await import('./config.mjs')
 
-export { config, baseConfig, cssConfig, rules, cssRules }
+export { config, baseConfig, cssConfig, htmlConfig, rules, cssRules, htmlRules }
 export default config

@@ -1,6 +1,6 @@
 # @tuomashatakka/eslint-config
 
-Opinionated ESLint flat config for TypeScript, React, JSX and CSS projects. Bundles six in-house plugins (`whitespaced`, `omit`, `no-inline-types`, `react-strict`, `ordered`, `css-strict`) on top of `@eslint-react`, `@stylistic`, `typescript-eslint`, `eslint-plugin-unicorn`, `eslint-cssicorn` and `@eslint/css`.
+Opinionated ESLint flat config for TypeScript, React, JSX, CSS and HTML projects. Bundles seven in-house plugins (`whitespaced`, `omit`, `no-inline-types`, `react-strict`, `ordered`, `css-strict`, `semantic-html`) on top of `@eslint-react`, `@stylistic`, `typescript-eslint`, `eslint-plugin-unicorn`, `eslint-cssicorn`, `@eslint/css` and `@html-eslint`.
 
 Requires ESLint 10.4+ and Node 22.15+ (or 23.5+).
 
@@ -20,7 +20,7 @@ Create `eslint.config.mjs` in your project root.
 
 ### Use the full config
 
-Lints `**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}` and `**/*.css`.
+Lints `**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}`, `**/*.css` and `**/*.html`.
 
 ```js
 import config from '@tuomashatakka/eslint-config'
@@ -32,11 +32,12 @@ export default config
 
 ```js
 import { defineConfig } from 'eslint/config'
-import { baseConfig, cssConfig, rules } from '@tuomashatakka/eslint-config'
+import { baseConfig, cssConfig, htmlConfig, rules } from '@tuomashatakka/eslint-config'
 
 export default defineConfig([
   baseConfig,
   cssConfig,
+  htmlConfig,
   {
     files: [ '**/*.{ts,tsx}' ],
     rules: {
@@ -55,7 +56,7 @@ export default defineConfig([
 ### Use only the rules
 
 ```js
-import { rules, cssRules } from '@tuomashatakka/eslint-config'
+import { rules, cssRules, htmlRules } from '@tuomashatakka/eslint-config'
 
 export default [{ rules }]
 ```
@@ -72,13 +73,15 @@ export default [{ plugins: { ordered }, rules: { 'ordered/top-level-definitions'
 
 | Export | Type | Description |
 | --- | --- | --- |
-| `config` (default) | `Linter.Config[]` | typescript-eslint recommended (script files only), `baseConfig`, `cssConfig`. |
+| `config` (default) | `Linter.Config[]` | typescript-eslint recommended (script files only), `baseConfig`, `cssConfig` and `htmlConfig`. |
 | `baseConfig` | `Linter.Config` | Plugins, language options and `rules` for JS/TS files. |
 | `cssConfig` | `Linter.Config` | `css/css` language, CSS plugins and `cssRules` for `.css` files. |
+| `htmlConfig` | `Linter.Config` | `html/html` language, HTML plugins and `htmlRules` for `.html` files. |
 | `rules` | `Linter.RulesRecord` | Rule map for JS/TS files. |
 | `cssRules` | `Linter.RulesRecord` | Rule map for CSS files. |
-| `./rules` | | `rules` (default) and `cssRules`. |
-| `./plugins/*` | `ESLint.Plugin` | Each local plugin, e.g. `./plugins/css-strict`. |
+| `htmlRules` | `Linter.RulesRecord` | Rule map for HTML files. |
+| `./rules` | | `rules` (default), `cssRules` and `htmlRules`. |
+| `./plugins/*` | `ESLint.Plugin` | Each local plugin, e.g. `./plugins/semantic-html`. |
 
 Type declarations ship as `.d.mts` next to each entry and are wired through the `exports` map.
 
@@ -119,6 +122,31 @@ Formatting and structure rules for CSS files, mirroring the JS conventions (`pad
 
 `cssConfig` also enables `@eslint/css` validity rules as errors (`no-invalid-*`, `no-duplicate-*`, `no-unmatchable-selectors`), `use-baseline` (`available: 'newly'`), `prefer-logical-properties`, `relative-font-units`, `selector-complexity`, `font-family-fallbacks`, `no-important`, `cssicorn` rules (`prefer-media-feature-range-syntax`, `no-deprecated-features`, `no-redundant-nested-style-rules`, `no-nesting-with-mixed-specificity`, `no-unscoped-nesting-selector`, `no-duplicate-selectors`, and more; moved out of unicorn in v79) and `unicorn/no-transition-all` as warnings. `css/no-invalid-properties` allows custom properties that are undefined in the current file, so tokens declared in another stylesheet can be used. Declarations containing unresolved variables skip value validation; property names and resolvable values remain checked.
 
+### `semantic-html/*`
+
+Semantic HTML rules following the [semantic-html-skill](https://github.com/tuomashatakka/semantic-html-skill) decision rules: native elements before divs, real semantics before ARIA, and the platform before JavaScript.
+
+| Rule | Fixable | Description |
+| --- | --- | --- |
+| `semantic-html/no-aria-label-on-generic` | no | Disallows `aria-label`/`aria-labelledby` on generic elements (`div`, `span`, `p`, `b`, …) with no role, where naming is ignored. |
+| `semantic-html/no-bullet-text` | no | Disallows bullet glyphs (`•`, `·`, …) used as fake list markers; use `<ul>` › `<li>`. |
+| `semantic-html/no-consecutive-br` | no | Disallows consecutive `<br>` elements used for spacing; use separate `<p>` elements and CSS. |
+| `semantic-html/no-empty-link` | no | Disallows `<a>` without `href`, or with `href="#"`/`javascript:`; use `<button>` when it acts. |
+| `semantic-html/no-landmark-class` | no | Disallows landmark names used only as classes on generic elements (`<div class="nav">`); use `<nav>`, `<header>`, `<main>`, `<aside>`, `<footer>`. |
+| `semantic-html/no-layout-table` | no | Disallows tables used for layout (`role="presentation"`, layout classes, or block content directly in a cell); use CSS grid or flex. |
+| `semantic-html/no-nav-menu-role` | no | Disallows `menu`/`menubar` roles inside `<nav>`; site navigation is `<nav>` › `<ul>` › `<li>` › `<a>`. |
+| `semantic-html/no-navigating-button` | no | Disallows buttons that navigate through script or sit inside a link; use `<a href>`. |
+| `semantic-html/no-non-interactive-handler` | no | Disallows pointer/keyboard handlers on non-interactive elements such as `<div onclick>`; use a native control. |
+| `semantic-html/no-role-native-element` | no | Disallows ARIA roles that duplicate a native element (`role="button"` on a div, `role="navigation"` on a div); use the element. |
+| `semantic-html/no-vague-link-text` | no | Disallows vague link text such as "click here", "read more" or "here". |
+| `semantic-html/prefer-input-type` | yes | Prefers `email`, `tel`, `url`, `date`, `number`, `password` and `search` input types over `type="text"` when the field name, id, placeholder or autocomplete says so. |
+| `semantic-html/prefer-semantic-text` | no | Prefers `<strong>`/`<em>` over presentational `<b>`/`<i>`. |
+| `semantic-html/require-accessible-name` | no | Requires visible text, `aria-label` or `aria-labelledby` on buttons and links. |
+| `semantic-html/require-group-legend` | no | Requires `<fieldset>` + `<legend>` around named radio and checkbox groups. |
+| `semantic-html/require-section-heading` | no | Requires a heading inside every `<section>`, or suggests `<div>` for a pure styling wrapper. |
+
+`htmlConfig` also enables `@html-eslint` recommended rules (doctype, `lang`, title, meta charset/viewport/description, alt text, labels, button types, valid nesting, closing tags) and its accessibility rules (`no-nested-interactive`, `no-positive-tabindex`, `no-aria-hidden-on-focusable`, `no-redundant-role`, `no-invalid-role`, `no-skip-heading-levels`, `require-details-summary`, `svg-require-viewbox`) as errors or warnings, plus HTML formatting (`indent`, `attrs-newline`, `element-newline`, `quotes`, spacing).
+
 ### `whitespaced/aligned-assignments`
 
 Vertically aligns `=` in adjacent JS/TS assignment blocks and aligns values after colons in consecutive CSS declaration runs within each block. CSS config enables this alongside `css-strict/declaration-spacing` with aligned values.
@@ -157,7 +185,7 @@ The JS rule map enables `new-for-builtins` (replaces core `no-new-native-noncons
 
 ## Package structure
 
-- `index.mjs` — entry point: registers the TypeScript 7 compatibility hook, then re-exports `config` (default), `baseConfig`, `cssConfig`, `rules`, `cssRules` from `config.mjs`.
+- `index.mjs` — entry point: registers the TypeScript 7 compatibility hook, then re-exports `config` (default), `baseConfig`, `cssConfig`, `htmlConfig`, `rules`, `cssRules`, `htmlRules` from `config.mjs`.
 - `config.mjs` — the flat config objects.
 - `typescript-compat.mjs` — redirects `typescript` to the TypeScript 6 API when it resolves to TypeScript 7+.
 - `rules.mjs` — the rule maps.

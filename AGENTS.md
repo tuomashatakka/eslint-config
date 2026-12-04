@@ -23,7 +23,9 @@ npm run typecheck   # tsc over *.d.mts + test/types.test.mts
   - `react-strict/` - strict React rules
   - `ordered/` - `top-level-definitions`: constants → types → classes → functions at module top level; constants that eagerly depend on a class/function-valued binding are exempt (TDZ)
   - `css-strict/` - CSS formatting (`block-padding`, `block-spacing`, `declaration-spacing`, `indent`) and `prefer-nesting`, built on the `@eslint/css` css-tree AST. Shared helpers in `plugins/css-strict/utils.mjs`; comments are **not** in the AST, use `sourceCode.comments`
+  - `semantic-html/` - semantic HTML rules for the `html/html` language from `@html-eslint` (`no-non-interactive-handler`, `no-role-native-element`, `no-landmark-class`, `require-section-heading`, `require-group-legend`, …). Shared helpers in `plugins/semantic-html/utils.mjs`
 - **CSS linting**: `cssConfig` uses `language: 'css/css'`, `@eslint/css` rules, `eslint-cssicorn` (unicorn's CSS rules moved there in unicorn v79; only `unicorn/no-transition-all` remains in unicorn) and `css-strict`. Strict parsing by default (`tolerant` off)
+- **HTML linting**: `htmlConfig` uses `language: 'html/html'` from `@html-eslint`, its recommended + accessibility rules, and the local `semantic-html` plugin (native elements before divs, native semantics before ARIA, platform before JS, per the semantic-html skill)
 - **The config lints itself** (`npm run lint` over `plugins/`), so new plugin code must satisfy `ordered/top-level-definitions` etc.
 
 ## CI / Publish

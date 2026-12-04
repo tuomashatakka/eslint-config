@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Semantic HTML anti-patterns.">
+        <title>Semantic HTML invalid fixtures</title>
+    </head>
+    <body>
+        <main>
+            <h1>Invalid semantics</h1>
+
+            <!-- expect-warning: semantic-html/no-non-interactive-handler -->
+            <div onclick="alert('hi')">Click me</div>
+
+            <!-- expect-warning: semantic-html/no-empty-link -->
+            <a href="#">A fake link</a>
+
+            <!-- expect-warning: semantic-html/no-role-native-element -->
+            <div role="button">Role button</div>
+
+            <!-- expect-warning: semantic-html/no-navigating-button -->
+            <button type="button" onclick="location.href = '/next'">Next</button>
+
+            <!-- expect-warning: semantic-html/no-landmark-class -->
+            <div class="nav">Navigation</div>
+
+            <!-- expect-warning: semantic-html/require-section-heading -->
+            <section>
+                <p>No heading here.</p>
+            </section>
+
+            <!-- expect-warning: semantic-html/no-consecutive-br -->
+            <p>First line<br><br>Second paragraph</p>
+
+            <!-- expect-warning: semantic-html/prefer-semantic-text -->
+            <p><b>Bold</b> and <i>italic</i></p>
+
+            <!-- expect-warning: semantic-html/require-accessible-name -->
+            <button type="button">
+                <svg viewBox="0 0 10 10" aria-hidden="true">
+                    <path d="M0 0h10v10H0z"></path>
+                </svg>
+            </button>
+
+            <!-- expect-warning: semantic-html/no-vague-link-text -->
+            <a href="/report">Read more</a>
+
+            <!-- expect-warning: semantic-html/prefer-input-type -->
+            <label for="email">Email</label>
+            <input
+                id="email"
+                name="email"
+                type="text"
+            >
+
+            <!-- expect-warning: semantic-html/require-group-legend -->
+            <label>
+                <input
+                    type="radio"
+                    name="plan"
+                    value="a"
+                >
+                Plan A
+            </label>
+            <label>
+                <input
+                    type="radio"
+                    name="plan"
+                    value="b"
+                >
+                Plan B
+            </label>
+
+            <!-- expect-warning: semantic-html/no-aria-label-on-generic -->
+            <div aria-label="Decorative">Text</div>
+
+            <!-- expect-warning: semantic-html/no-nav-menu-role -->
+            <nav aria-label="Site">
+                <ul role="menu">
+                    <li role="none"><a role="menuitem" href="/">Home</a></li>
+                </ul>
+            </nav>
+
+            <!-- expect-warning: semantic-html/no-bullet-text -->
+            <div>• First item</div>
+
+            <!-- expect-warning: semantic-html/no-layout-table -->
+            <table class="layout">
+                <tr>
+                    <td>
+                        <div>Sidebar</div>
+                    </td>
+                </tr>
+            </table>
+        </main>
+    </body>
+</html>
